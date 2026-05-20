@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Aurelia Journal | How to Choose a Diamond Shape That Matches Personal
+      Style
+    </title>
+    <meta
+      name="description"
+      content="Explore how diamond shape affects style, hand presence, elegance, and everyday wear in this Aurelia Fine Jewelry editorial."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #050505;
+        --bg-soft: #0b0b0b;
+        --panel: rgba(255, 255, 255, 0.04);
+        --text: #f6f1e8;
+        --muted: #b9ae9a;
+        --gold: #b8860b;
+        --gold-soft: #d1a437;
+        --line: rgba(184, 134, 11, 0.18);
+        --shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+        --radius-lg: 30px;
+        --radius-md: 22px;
+        --container: min(1360px, calc(100% - 48px));
+        --nav-h: 88px;
+        --ease: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(184, 134, 11, 0.13),
+            transparent 26%
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(184, 134, 11, 0.08),
+            transparent 22%
+          ),
+          linear-gradient(180deg, #050505 0%, #070707 45%, #050505 100%);
+        color: var(--text);
+        line-height: 1.75;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "AURELIA";
+        position: fixed;
+        inset: auto -20px 30px auto;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(4rem, 11vw, 10rem);
+        letter-spacing: 0.24em;
+        color: rgba(255, 255, 255, 0.02);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: var(--container);
+        margin-inline: auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 50;
+        transition:
+          background var(--ease),
+          backdrop-filter var(--ease),
+          border-color var(--ease);
+      }
+
+      .site-header.scrolled {
+        background: rgba(5, 5, 5, 0.82);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(184, 134, 11, 0.14);
+      }
+
+      .nav-wrap {
+        width: var(--container);
+        min-height: var(--nav-h);
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand strong {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        letter-spacing: 0.14em;
+      }
+
+      .brand span {
+        font-size: 0.72rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        font-size: 0.92rem;
+        color: #eadfce;
+        padding-bottom: 6px;
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        transform: scaleX(0);
+        transition: transform var(--ease);
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .btn,
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border-radius: 999px;
+        padding: 15px 26px;
+        min-height: 54px;
+        font-weight: 600;
+        transition:
+          transform var(--ease),
+          box-shadow var(--ease),
+          background var(--ease);
+      }
+
+      .btn {
+        color: #120e06;
+        background: linear-gradient(
+          135deg,
+          #f4d277 0%,
+          #b8860b 55%,
+          #8f6706 100%
+        );
+        box-shadow: 0 14px 40px rgba(184, 134, 11, 0.26);
+      }
+
+      .btn-outline {
+        border: 1px solid rgba(184, 134, 11, 0.45);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .btn:hover,
+      .btn-outline:hover {
+        transform: translateY(-3px);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.78rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        margin-bottom: 20px;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 42px;
+        height: 1px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+      }
+
+      .hero {
+        min-height: 92vh;
+        position: relative;
+        display: flex;
+        align-items: end;
+        padding: 170px 0 70px;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(5, 5, 5, 0.4), rgba(5, 5, 5, 0.88)),
+          radial-gradient(
+            circle at 18% 20%,
+            rgba(184, 134, 11, 0.16),
+            transparent 28%
+          ),
+          url("https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1800&q=80")
+            center/cover no-repeat;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 30px;
+        align-items: end;
+      }
+
+      .hero-copy h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3rem, 6.8vw, 6.2rem);
+        line-height: 0.96;
+        max-width: 9ch;
+        margin-bottom: 22px;
+      }
+
+      .hero-copy p {
+        color: #ddd2c0;
+        font-size: 1.05rem;
+        max-width: 690px;
+        margin-bottom: 28px;
+      }
+
+      .hero-panel {
+        padding: 28px;
+        border-radius: 28px;
+        border: 1px solid rgba(184, 134, 11, 0.22);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.02)
+        );
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-panel h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.7rem;
+        margin-bottom: 14px;
+      }
+
+      .hero-panel p {
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      .mini-points {
+        display: grid;
+        gap: 14px;
+      }
+
+      .mini-points div {
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .section-shell {
+        position: relative;
+        padding: 110px 0;
+      }
+
+      .section-shell::before {
+        content: "";
+        position: absolute;
+        inset: 30px 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(184, 134, 11, 0.04)
+        );
+        border-block: 1px solid rgba(184, 134, 11, 0.09);
+        pointer-events: none;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 28px;
+        align-items: end;
+        margin-bottom: 36px;
+      }
+
+      .section-head h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 4rem);
+        line-height: 1.05;
+      }
+
+      .section-head p {
+        color: var(--muted);
+      }
+
+      .split-grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 24px;
+      }
+
+      .panel,
+      .image-card,
+      .tip-card,
+      .quote-card,
+      .cta-panel,
+      .shape-card,
+      .faq-card {
+        border-radius: 28px;
+        border: 1px solid rgba(184, 134, 11, 0.16);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.02)
+        );
+        overflow: hidden;
+      }
+
+      .panel,
+      .tip-card,
+      .quote-card,
+      .cta-panel,
+      .shape-card,
+      .faq-card {
+        padding: 30px;
+      }
+
+      .image-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        min-height: 100%;
+      }
+
+      .article-copy h3,
+      .shape-card h3,
+      .faq-card h3,
+      .quote-card h3 {
+        font-family: "Playfair Display", serif;
+      }
+
+      .article-copy h3 {
+        font-size: 2rem;
+        margin-bottom: 16px;
+      }
+
+      .article-copy p {
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .shape-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .shape-card span {
+        display: inline-block;
+        font-size: 0.78rem;
+        color: var(--gold-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-bottom: 12px;
+      }
+
+      .shape-card h3 {
+        font-size: 1.45rem;
+        margin-bottom: 12px;
+      }
+
+      .shape-card p {
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .shape-card ul {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+      }
+
+      .shape-card li {
+        color: #e8dcc8;
+        padding-left: 18px;
+        position: relative;
+      }
+
+      .shape-card li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 11px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+
+      .tips-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+
+      .tip-card strong {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+      }
+
+      .tip-card p {
+        color: var(--muted);
+      }
+
+      .quote-card {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .quote-mark {
+        font-family: "Playfair Display", serif;
+        font-size: 5rem;
+        line-height: 1;
+        color: rgba(184, 134, 11, 0.4);
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .faq-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+      }
+
+      .faq-card p {
+        color: var(--muted);
+      }
+
+      .cta-panel {
+        padding: 42px;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(184, 134, 11, 0.18),
+            transparent 24%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.05),
+            rgba(255, 255, 255, 0.02)
+          );
+      }
+
+      .cta-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .cta-copy h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        margin-bottom: 14px;
+      }
+
+      .cta-copy p {
+        color: var(--muted);
+      }
+
+      .cta-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .cta-list li {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(184, 134, 11, 0.14);
+        color: #e6dac8;
+      }
+
+      .site-footer {
+        padding: 36px 0 50px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr 0.7fr 0.7fr;
+        gap: 22px;
+        padding-top: 28px;
+        border-top: 1px solid rgba(184, 134, 11, 0.14);
+      }
+
+      .footer-grid h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        margin-bottom: 14px;
+      }
+
+      .footer-grid p,
+      .footer-grid li,
+      .footer-grid a {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .footer-links {
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1180px) {
+        .hero-grid,
+        .section-head,
+        .split-grid,
+        .shape-grid,
+        .tips-grid,
+        .faq-grid,
+        .cta-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-wrap {
+          grid-template-columns: 1fr;
+          padding: 18px 0;
+          justify-items: start;
+        }
+
+        .nav-links {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 768px) {
+        :root {
+          --container: min(100% - 28px, 1360px);
+        }
+        .hero {
+          padding-top: 180px;
+        }
+        .quote-card {
+          grid-template-columns: 1fr;
+        }
+        .section-shell {
+          padding: 90px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="nav-wrap">
+        <a href="index.html" class="brand">
+          <strong>AURELIA</strong>
+          <span>Fine Jewelry</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="high-jewelry-gallery.html">Collections</a>
+          <a href="index.html#craft">Craftsmanship</a>
+          <a href="index.html#journal">Journal</a>
+          <a href="index.html#contact">Atelier Visit</a>
+        </nav>
+
+        <a href="index.html#contact" class="btn">Book Private Viewing</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">Aurelia Journal</span>
+            <h1>How to Choose a Diamond Shape That Matches Personal Style</h1>
+            <p>
+              Diamond shape affects far more than appearance. It changes visual
+              mood, hand presence, how a ring feels in daily life, and the
+              emotional language of the piece. Choosing well means selecting a
+              shape that aligns with both lifestyle and identity.
+            </p>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap">
+              <a href="index.html#contact" class="btn"
+                >Book a Bridal Consultation</a
+              >
+              <a href="high-jewelry-gallery.html" class="btn-outline"
+                >View Signature Rings</a
+              >
+            </div>
+          </div>
+
+          <article class="hero-panel reveal">
+            <h3>What this guide helps you decide</h3>
+            <p>
+              Instead of choosing only by trend or size, use shape to guide
+              overall style: soft, bold, classic, modern, elongated, minimal,
+              romantic, or dramatic.
+            </p>
+            <div class="mini-points">
+              <div>
+                Understand how each shape changes finger appearance and visual
+                proportion.
+              </div>
+              <div>
+                Learn which silhouettes feel timeless versus fashion-forward.
+              </div>
+              <div>
+                Match diamond personality to wardrobe, lifestyle, and daily wear
+                habits.
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Style Foundations</span>
+              <h2>Shape is the first signal your ring sends.</h2>
+            </div>
+            <p>
+              Before metal tone, setting detail, or band thickness, the eye
+              reads shape. That means the silhouette becomes the strongest
+              expression of personality in the entire ring.
+            </p>
+          </div>
+
+          <div class="split-grid reveal">
+            <article class="image-card">
+              <img
+                src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1400&q=80"
+                alt="Diamond ring close-up"
+              />
+            </article>
+
+            <article class="panel article-copy">
+              <h3>Why diamond shape matters more than many people expect.</h3>
+              <p>
+                A round diamond communicates balance and timelessness. An oval
+                often feels graceful and elongating. An emerald cut feels
+                architectural and composed. A pear shape introduces softness
+                with a directional edge. Each one creates a different emotional
+                impression before a viewer notices any technical detail.
+              </p>
+              <p>
+                This is why choosing a diamond shape should never be rushed. The
+                right silhouette can make a ring feel effortlessly personal,
+                while the wrong one can feel visually impressive but emotionally
+                distant.
+              </p>
+              <p>
+                At Aurelia, we guide clients toward shapes that fit not just
+                current taste, but the rhythm of how they dress, move,
+                celebrate, and imagine wearing their piece for years to come.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Shape Profiles</span>
+              <h2>The Most Loved Diamond Shapes and the Style They Express.</h2>
+            </div>
+            <p>
+              Use these profiles to think beyond trend. The strongest choice is
+              the one that feels visually honest to the wearer.
+            </p>
+          </div>
+
+          <div class="shape-grid reveal">
+            <article class="shape-card">
+              <span>Classic Brilliance</span>
+              <h3>Round</h3>
+              <p>
+                The most timeless shape, known for symmetry, sparkle, and broad
+                appeal. It suits traditional elegance and long-term versatility.
+              </p>
+              <ul>
+                <li>Ideal for balanced, classic style</li>
+                <li>Works with almost every setting type</li>
+                <li>Excellent everyday confidence</li>
+              </ul>
+            </article>
+
+            <article class="shape-card">
+              <span>Soft Elongation</span>
+              <h3>Oval</h3>
+              <p>
+                Feminine, graceful, and flattering on the hand. Oval shapes
+                often feel romantic while still appearing modern and refined.
+              </p>
+              <ul>
+                <li>Creates longer finger appearance</li>
+                <li>Feels elegant without stiffness</li>
+                <li>Popular for modern bridal taste</li>
+              </ul>
+            </article>
+
+            <article class="shape-card">
+              <span>Architectural Luxury</span>
+              <h3>Emerald Cut</h3>
+              <p>
+                Clean, poised, and sophisticated. This shape emphasizes clarity,
+                line, and restraint more than sparkle-heavy drama.
+              </p>
+              <ul>
+                <li>Perfect for structured, polished style</li>
+                <li>Feels quiet but powerful</li>
+                <li>Best for lovers of refined minimalism</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="tips-grid reveal">
+            <article class="tip-card">
+              <strong>Choose for identity, not pressure.</strong>
+              <p>
+                A ring becomes more powerful when it reflects the wearer’s
+                natural style language instead of outside expectations.
+              </p>
+            </article>
+            <article class="tip-card">
+              <strong>Think about daily wear.</strong>
+              <p>
+                If the piece will be worn every day, comfort, profile height,
+                and how often it catches against clothing all matter.
+              </p>
+            </article>
+            <article class="tip-card">
+              <strong>Look at your wardrobe.</strong>
+              <p>
+                Sharp tailoring often pairs well with cleaner shapes, while
+                softer dressing may feel more natural with rounded silhouettes.
+              </p>
+            </article>
+            <article class="tip-card">
+              <strong>See it on the hand.</strong>
+              <p>
+                Some shapes look one way in a tray and entirely different once
+                worn. Fittings change everything.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <article class="quote-card reveal">
+            <div class="quote-mark">“</div>
+            <div>
+              <h3>
+                The best diamond shape is the one that still feels like you
+                after the excitement settles.
+              </h3>
+              <p style="color: var(--muted); margin-top: 12px">
+                This is one of the clearest signals of a strong choice. After
+                trends, opinions, and comparisons fade, the piece should still
+                feel emotionally aligned with the wearer.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Frequently Asked</span>
+              <h2>Questions Clients Ask Before Choosing a Shape.</h2>
+            </div>
+            <p>
+              These are the practical concerns that often matter just as much as
+              aesthetics during a bridal consultation.
+            </p>
+          </div>
+
+          <div class="faq-grid reveal">
+            <article class="faq-card">
+              <h3>Which shape looks biggest on the hand?</h3>
+              <p>
+                Elongated shapes like oval or pear can appear larger because
+                they cover more visible surface area across the finger.
+              </p>
+            </article>
+            <article class="faq-card">
+              <h3>Which shape feels most timeless?</h3>
+              <p>
+                Round remains the most universally timeless, though emerald and
+                oval also have lasting appeal when styled with restraint.
+              </p>
+            </article>
+            <article class="faq-card">
+              <h3>Can a shape make fingers look longer?</h3>
+              <p>
+                Yes. Oval, pear, and marquise-inspired directions often create a
+                more elongated look on the hand.
+              </p>
+            </article>
+            <article class="faq-card">
+              <h3>Should I choose shape before setting?</h3>
+              <p>
+                Usually yes. Shape leads the emotional tone, while the setting
+                supports and frames that identity.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <article class="cta-panel reveal">
+            <div class="cta-grid">
+              <div class="cta-copy">
+                <span class="eyebrow">Next Step</span>
+                <h2>Try shapes in person before making the final decision.</h2>
+                <p>
+                  A private Aurelia consultation helps you compare silhouettes,
+                  band proportions, metal tones, and overall hand presence in a
+                  way that feels calm, elegant, and highly informed.
+                </p>
+                <div
+                  style="
+                    display: flex;
+                    gap: 16px;
+                    flex-wrap: wrap;
+                    margin-top: 24px;
+                  "
+                >
+                  <a href="index.html#contact" class="btn"
+                    >Schedule a Consultation</a
+                  >
+                  <a href="layering-high-jewelry.html" class="btn-outline"
+                    >Read Another Journal Story</a
+                  >
+                </div>
+              </div>
+
+              <ul class="cta-list">
+                <li>
+                  Compare round, oval, emerald, and pear shapes side by side.
+                </li>
+                <li>
+                  See how stone shape interacts with setting height and band
+                  width.
+                </li>
+                <li>
+                  Get guidance based on style, daily wear, and ceremonial
+                  preferences.
+                </li>
+                <li>
+                  Move from inspiration into a confident, personal decision.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>Aurelia Fine Jewelry</h4>
+          <p>
+            A luxury jewelry house dedicated to heirloom-minded design, rare
+            brilliance, and bespoke experiences rooted in craftsmanship and
+            elegance.
+          </p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul class="footer-links">
+            <li>Private showroom by appointment</li>
+            <li>Paris • London • Lagos</li>
+            <li>Concierge hours: Mon – Sat</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="high-jewelry-gallery.html">Collections</a></li>
+            <li><a href="index.html#craft">Craftsmanship</a></li>
+            <li><a href="index.html#journal">Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="mailto:hello@aureliafinejewelry.com"
+                >hello@aureliafinejewelry.com</a
+              >
+            </li>
+            <li><a href="tel:+00000000000">+00 000 000 0000</a></li>
+            <li><a href="#">Instagram / Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById("siteHeader");
+      const revealItems = document.querySelectorAll(".reveal");
+
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 24);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.14 },
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+    </script>
+  </body>
+</html>

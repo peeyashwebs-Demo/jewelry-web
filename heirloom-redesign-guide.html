@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Aurelia Journal | From Heirloom to Modern Treasure: Redesigning Inherited
+      Pieces
+    </title>
+    <meta
+      name="description"
+      content="Discover how inherited jewelry can be redesigned into modern heirlooms while preserving sentiment, legacy, and wearability."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #050505;
+        --text: #f6f1e8;
+        --muted: #b9ae9a;
+        --gold: #b8860b;
+        --gold-soft: #d1a437;
+        --container: min(1360px, calc(100% - 48px));
+        --nav-h: 88px;
+        --ease: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(184, 134, 11, 0.13),
+            transparent 26%
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(184, 134, 11, 0.08),
+            transparent 22%
+          ),
+          linear-gradient(180deg, #050505 0%, #070707 45%, #050505 100%);
+        color: var(--text);
+        line-height: 1.75;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "AURELIA";
+        position: fixed;
+        inset: auto -20px 30px auto;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(4rem, 11vw, 10rem);
+        letter-spacing: 0.24em;
+        color: rgba(255, 255, 255, 0.02);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .container {
+        width: var(--container);
+        margin-inline: auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 50;
+        transition:
+          background var(--ease),
+          backdrop-filter var(--ease),
+          border-color var(--ease);
+      }
+
+      .site-header.scrolled {
+        background: rgba(5, 5, 5, 0.82);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(184, 134, 11, 0.14);
+      }
+
+      .nav-wrap {
+        width: var(--container);
+        min-height: var(--nav-h);
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .brand strong {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        letter-spacing: 0.14em;
+      }
+      .brand span {
+        font-size: 0.72rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        font-size: 0.92rem;
+        color: #eadfce;
+        position: relative;
+        padding-bottom: 6px;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        transform: scaleX(0);
+        transition: transform var(--ease);
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .btn,
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border-radius: 999px;
+        padding: 15px 26px;
+        min-height: 54px;
+        font-weight: 600;
+        transition:
+          transform var(--ease),
+          box-shadow var(--ease),
+          background var(--ease);
+      }
+
+      .btn {
+        color: #120e06;
+        background: linear-gradient(
+          135deg,
+          #f4d277 0%,
+          #b8860b 55%,
+          #8f6706 100%
+        );
+        box-shadow: 0 14px 40px rgba(184, 134, 11, 0.26);
+      }
+
+      .btn-outline {
+        border: 1px solid rgba(184, 134, 11, 0.45);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .btn:hover,
+      .btn-outline:hover {
+        transform: translateY(-3px);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.78rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        margin-bottom: 20px;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 42px;
+        height: 1px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+      }
+
+      .hero {
+        min-height: 92vh;
+        display: flex;
+        align-items: end;
+        padding: 170px 0 70px;
+        background:
+          linear-gradient(180deg, rgba(5, 5, 5, 0.42), rgba(5, 5, 5, 0.9)),
+          radial-gradient(
+            circle at 18% 22%,
+            rgba(184, 134, 11, 0.18),
+            transparent 28%
+          ),
+          url("https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1800&q=80")
+            center/cover no-repeat;
+      }
+
+      .hero-grid,
+      .section-head,
+      .story-grid,
+      .steps-grid,
+      .value-grid,
+      .faq-grid,
+      .cta-grid,
+      .footer-grid {
+        display: grid;
+        gap: 24px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        align-items: end;
+      }
+      .section-head {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: end;
+        margin-bottom: 36px;
+      }
+      .story-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+      }
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .value-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .faq-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cta-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        align-items: center;
+      }
+      .footer-grid {
+        grid-template-columns: 1.15fr 0.85fr 0.7fr 0.7fr;
+        padding-top: 28px;
+        border-top: 1px solid rgba(184, 134, 11, 0.14);
+      }
+
+      .hero-copy h1,
+      .section-head h2,
+      .panel h3,
+      .step-card h3,
+      .value-card h3,
+      .faq-card h3,
+      .cta-copy h2,
+      .footer-grid h4 {
+        font-family: "Playfair Display", serif;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(3rem, 6.8vw, 6.1rem);
+        line-height: 0.96;
+        max-width: 9ch;
+        margin-bottom: 22px;
+      }
+
+      .hero-copy p,
+      .section-head p,
+      .panel p,
+      .step-card p,
+      .value-card p,
+      .faq-card p,
+      .cta-copy p,
+      .footer-grid p,
+      .footer-grid li,
+      .footer-grid a {
+        color: var(--muted);
+      }
+
+      .hero-copy p {
+        max-width: 690px;
+        margin-bottom: 28px;
+        font-size: 1.05rem;
+      }
+
+      .section-shell {
+        position: relative;
+        padding: 110px 0;
+      }
+
+      .section-shell::before {
+        content: "";
+        position: absolute;
+        inset: 30px 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(184, 134, 11, 0.04)
+        );
+        border-block: 1px solid rgba(184, 134, 11, 0.09);
+        pointer-events: none;
+      }
+
+      .panel,
+      .step-card,
+      .value-card,
+      .faq-card,
+      .cta-panel,
+      .image-card {
+        border-radius: 28px;
+        border: 1px solid rgba(184, 134, 11, 0.16);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.02)
+        );
+        overflow: hidden;
+      }
+
+      .panel,
+      .step-card,
+      .value-card,
+      .faq-card,
+      .cta-panel {
+        padding: 30px;
+      }
+      .image-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-panel {
+        padding: 28px;
+        border-radius: 28px;
+        border: 1px solid rgba(184, 134, 11, 0.22);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.02)
+        );
+        backdrop-filter: blur(18px);
+        box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+      }
+
+      .hero-panel h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.7rem;
+        margin-bottom: 14px;
+      }
+
+      .hero-panel p {
+        margin-bottom: 16px;
+      }
+      .heirloom-points {
+        display: grid;
+        gap: 12px;
+      }
+      .heirloom-points div {
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .step-card span,
+      .value-card span {
+        display: inline-block;
+        font-size: 0.78rem;
+        color: var(--gold-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-bottom: 12px;
+      }
+
+      .step-card h3,
+      .value-card h3,
+      .faq-card h3 {
+        margin-bottom: 12px;
+      }
+
+      .cta-panel {
+        padding: 42px;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(184, 134, 11, 0.18),
+            transparent 24%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.05),
+            rgba(255, 255, 255, 0.02)
+          );
+      }
+
+      .cta-list {
+        list-style: none;
+        display: grid;
+        gap: 14px;
+      }
+
+      .cta-list li {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(184, 134, 11, 0.14);
+        color: #e6dac8;
+      }
+
+      .footer-links {
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1180px) {
+        .hero-grid,
+        .section-head,
+        .story-grid,
+        .steps-grid,
+        .value-grid,
+        .faq-grid,
+        .cta-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-wrap {
+          grid-template-columns: 1fr;
+          padding: 18px 0;
+          justify-items: start;
+        }
+        .nav-links {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 768px) {
+        :root {
+          --container: min(100% - 28px, 1360px);
+        }
+        .hero {
+          padding-top: 180px;
+        }
+        .section-shell {
+          padding: 90px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="nav-wrap">
+        <a href="index.html" class="brand">
+          <strong>AURELIA</strong>
+          <span>Fine Jewelry</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="high-jewelry-gallery.html">Collections</a>
+          <a href="index.html#craft">Craftsmanship</a>
+          <a href="index.html#journal">Journal</a>
+          <a href="index.html#contact">Atelier Visit</a>
+        </nav>
+
+        <a href="index.html#contact" class="btn">Book Private Viewing</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">Aurelia Journal</span>
+            <h1>
+              From Heirloom to Modern Treasure: Redesigning Inherited Pieces
+            </h1>
+            <p>
+              Inherited jewelry carries memory, but it does not always suit
+              modern wear. Redesign is not about erasing history. It is about
+              protecting meaning while allowing the piece to live beautifully
+              again.
+            </p>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap">
+              <a href="index.html#contact" class="btn"
+                >Start a Redesign Consultation</a
+              >
+              <a href="high-jewelry-gallery.html" class="btn-outline"
+                >Explore Bespoke Inspirations</a
+              >
+            </div>
+          </div>
+
+          <article class="hero-panel reveal">
+            <h3>What redesign should preserve</h3>
+            <p>
+              The goal is not simply to make old jewelry look new. The goal is
+              to carry sentiment forward while creating a piece that feels
+              wearable, relevant, and emotionally alive.
+            </p>
+            <div class="heirloom-points">
+              <div>
+                Keep stones, symbolism, or key details that matter to the family
+                story.
+              </div>
+              <div>
+                Improve comfort, structure, and practicality for modern use.
+              </div>
+              <div>Create a final piece that feels personal, not generic.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Redesign Philosophy</span>
+              <h2>A beautiful redesign respects legacy while changing form.</h2>
+            </div>
+            <p>
+              Many inherited pieces stay unworn because proportions feel
+              outdated, settings feel too fragile, or the design no longer fits
+              the wearer’s life. Redesign gives memory a future.
+            </p>
+          </div>
+
+          <div class="story-grid reveal">
+            <article class="image-card">
+              <img
+                src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1400&q=80"
+                alt="Heirloom jewelry editorial"
+              />
+            </article>
+            <article class="panel">
+              <h3 style="font-size: 2rem; margin-bottom: 16px">
+                The strongest redesigns feel both familiar and new.
+              </h3>
+              <p>
+                The emotional power of inherited jewelry often lives in specific
+                elements: a grandmother’s center stone, a recognizable motif, a
+                ceremonial engraving, or even the quiet knowledge that the piece
+                came from family hands. Redesign should begin there.
+              </p>
+              <p>
+                From that foundation, the form can evolve. Stones can be reset
+                into more modern silhouettes. Heavy pieces can be made more
+                wearable. Multiple family fragments can be composed into one
+                stronger treasure.
+              </p>
+              <p>
+                What matters is that the final design feels meaningful enough to
+                keep and beautiful enough to wear.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">The Process</span>
+              <h2>How an Heirloom Redesign Usually Unfolds.</h2>
+            </div>
+            <p>
+              A considered redesign is both technical and emotional. These
+              stages help protect the original significance while improving the
+              final object.
+            </p>
+          </div>
+
+          <div class="steps-grid reveal">
+            <article class="step-card">
+              <span>Step 01</span>
+              <h3>Story First</h3>
+              <p>
+                Understand the history of the piece, the family connection, and
+                which details must remain part of the final design.
+              </p>
+            </article>
+            <article class="step-card">
+              <span>Step 02</span>
+              <h3>Material Review</h3>
+              <p>
+                Assess stones, metal, wear patterns, structural condition, and
+                what can safely be reused or reworked.
+              </p>
+            </article>
+            <article class="step-card">
+              <span>Step 03</span>
+              <h3>Design Translation</h3>
+              <p>
+                Move from memory into modern form through sketches, setting
+                direction, and proportion refinement.
+              </p>
+            </article>
+            <article class="step-card">
+              <span>Step 04</span>
+              <h3>Final Reveal</h3>
+              <p>
+                Deliver a finished piece that feels emotionally connected to the
+                original while finally fitting the present wearer.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">What Redesign Can Achieve</span>
+              <h2>Reasons Clients Choose to Reimagine Inherited Jewelry.</h2>
+            </div>
+            <p>
+              Redesign is often as much about wearability and emotional
+              relevance as it is about aesthetics.
+            </p>
+          </div>
+
+          <div class="value-grid reveal">
+            <article class="value-card">
+              <span>Wearability</span>
+              <h3>Turn storage pieces into everyday treasures.</h3>
+              <p>
+                Jewelry that once felt too formal, fragile, or outdated can
+                become something the wearer actually reaches for.
+              </p>
+            </article>
+            <article class="value-card">
+              <span>Meaning</span>
+              <h3>Keep family history close in a new form.</h3>
+              <p>
+                Instead of letting legacy sit unseen, redesign makes it active
+                again and emotionally present in modern life.
+              </p>
+            </article>
+            <article class="value-card">
+              <span>Beauty</span>
+              <h3>Create a stronger final piece.</h3>
+              <p>
+                Better proportion, cleaner setting lines, and more refined
+                finishing can elevate both the look and the feeling of the
+                heirloom.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Frequently Asked</span>
+              <h2>Questions Clients Often Ask Before Redesigning.</h2>
+            </div>
+            <p>
+              These are the concerns that usually come up when someone wants to
+              preserve significance but improve the piece.
+            </p>
+          </div>
+
+          <div class="faq-grid reveal">
+            <article class="faq-card">
+              <h3>Will redesign erase sentimental value?</h3>
+              <p>
+                Not when done thoughtfully. The best redesigns preserve the most
+                meaningful elements while improving the piece’s future life.
+              </p>
+            </article>
+            <article class="faq-card">
+              <h3>Can old stones be reused safely?</h3>
+              <p>
+                In many cases yes, though they should always be assessed for
+                condition, cut, and secure reset potential first.
+              </p>
+            </article>
+            <article class="faq-card">
+              <h3>Can several old pieces become one new design?</h3>
+              <p>
+                Yes. This is often one of the most meaningful redesign
+                directions, especially when combining family fragments into one
+                heirloom.
+              </p>
+            </article>
+            <article class="faq-card">
+              <h3>What if I want it to feel modern but not trendy?</h3>
+              <p>
+                That balance is usually achieved through proportion, cleaner
+                lines, thoughtful metal choice, and restraint in decorative
+                detail.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <article class="cta-panel reveal">
+            <div class="cta-grid">
+              <div class="cta-copy">
+                <span class="eyebrow">Bespoke Support</span>
+                <h2>
+                  Bring your inherited jewelry into a new chapter with care.
+                </h2>
+                <p>
+                  Aurelia redesign consultations help clients preserve memory,
+                  evaluate materials, and create updated pieces that still feel
+                  deeply rooted in family meaning.
+                </p>
+                <div
+                  style="
+                    display: flex;
+                    gap: 16px;
+                    flex-wrap: wrap;
+                    margin-top: 24px;
+                  "
+                >
+                  <a href="index.html#contact" class="btn"
+                    >Book a Redesign Consultation</a
+                  >
+                  <a href="diamond-shape-guide.html" class="btn-outline"
+                    >Read Another Editorial</a
+                  >
+                </div>
+              </div>
+              <ul class="cta-list">
+                <li>
+                  Assess stones, settings, and sentimental elements worth
+                  preserving.
+                </li>
+                <li>
+                  Translate family meaning into a more wearable modern form.
+                </li>
+                <li>
+                  Create a final piece with stronger structure and emotional
+                  continuity.
+                </li>
+                <li>
+                  Transform stored legacy into jewelry that can be loved again.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>Aurelia Fine Jewelry</h4>
+          <p>
+            A luxury jewelry house dedicated to heirloom-minded design, rare
+            brilliance, and bespoke experiences rooted in craftsmanship and
+            elegance.
+          </p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul class="footer-links">
+            <li>Private showroom by appointment</li>
+            <li>Paris • London • Lagos</li>
+            <li>Concierge hours: Mon – Sat</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="high-jewelry-gallery.html">Collections</a></li>
+            <li><a href="index.html#craft">Craftsmanship</a></li>
+            <li><a href="index.html#journal">Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="mailto:hello@aureliafinejewelry.com"
+                >hello@aureliafinejewelry.com</a
+              >
+            </li>
+            <li><a href="tel:+00000000000">+00 000 000 0000</a></li>
+            <li><a href="#">Instagram / Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById("siteHeader");
+      const revealItems = document.querySelectorAll(".reveal");
+
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 24);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.14 },
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+    </script>
+  </body>
+</html>

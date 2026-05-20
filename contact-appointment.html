@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurelia Fine Jewelry | Private Appointment & Consultation</title>
+    <meta
+      name="description"
+      content="Book a private appointment with Aurelia Fine Jewelry for bridal consultations, bespoke commissions, heirloom redesign, and collector viewings."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #050505;
+        --bg-soft: #0b0b0b;
+        --panel: rgba(255, 255, 255, 0.04);
+        --panel-strong: rgba(255, 255, 255, 0.08);
+        --text: #f6f1e8;
+        --muted: #b9ae9a;
+        --line: rgba(184, 134, 11, 0.22);
+        --gold: #b8860b;
+        --gold-soft: #d1a437;
+        --gold-fade: rgba(184, 134, 11, 0.14);
+        --white: #ffffff;
+        --shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+        --radius-lg: 32px;
+        --radius-md: 22px;
+        --radius-sm: 16px;
+        --container: min(1380px, calc(100% - 48px));
+        --nav-h: 88px;
+        --ease: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(184, 134, 11, 0.13),
+            transparent 26%
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(184, 134, 11, 0.08),
+            transparent 22%
+          ),
+          linear-gradient(180deg, #050505 0%, #070707 45%, #050505 100%);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "AURELIA";
+        position: fixed;
+        inset: auto -20px 30px auto;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(4rem, 11vw, 10rem);
+        letter-spacing: 0.24em;
+        color: rgba(255, 255, 255, 0.02);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      .container {
+        width: var(--container);
+        margin-inline: auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 50;
+        transition:
+          background var(--ease),
+          backdrop-filter var(--ease),
+          border-color var(--ease);
+      }
+
+      .site-header.scrolled {
+        background: rgba(5, 5, 5, 0.78);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(184, 134, 11, 0.14);
+      }
+
+      .nav-wrap {
+        width: var(--container);
+        min-height: var(--nav-h);
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: auto 1fr auto auto;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand strong {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        letter-spacing: 0.14em;
+        font-weight: 700;
+      }
+
+      .brand span {
+        font-size: 0.72rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        font-size: 0.92rem;
+        color: #eadfce;
+        position: relative;
+        padding-bottom: 6px;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform var(--ease);
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .nav-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .btn,
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border-radius: 999px;
+        padding: 15px 26px;
+        min-height: 54px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        transition:
+          transform var(--ease),
+          box-shadow var(--ease),
+          background var(--ease),
+          border-color var(--ease);
+      }
+
+      .btn {
+        color: #120e06;
+        background: linear-gradient(
+          135deg,
+          #f4d277 0%,
+          #b8860b 55%,
+          #8f6706 100%
+        );
+        box-shadow: 0 14px 40px rgba(184, 134, 11, 0.26);
+      }
+
+      .btn:hover,
+      .btn-outline:hover {
+        transform: translateY(-3px);
+      }
+
+      .btn-outline {
+        border: 1px solid rgba(184, 134, 11, 0.45);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.78rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        margin-bottom: 20px;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 42px;
+        height: 1px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+      }
+
+      .hero {
+        min-height: 92vh;
+        position: relative;
+        display: flex;
+        align-items: end;
+        padding: 170px 0 70px;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(5, 5, 5, 0.38), rgba(5, 5, 5, 0.88)),
+          radial-gradient(
+            circle at 18% 20%,
+            rgba(184, 134, 11, 0.16),
+            transparent 28%
+          ),
+          url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1800&q=80")
+            center/cover no-repeat;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 32px;
+        align-items: end;
+      }
+
+      .hero-copy h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3rem, 6.8vw, 6.5rem);
+        line-height: 0.96;
+        max-width: 9ch;
+        margin-bottom: 22px;
+      }
+
+      .hero-copy p {
+        color: #ddd2c0;
+        max-width: 700px;
+        font-size: 1.05rem;
+        margin-bottom: 28px;
+      }
+
+      .hero-panel {
+        border-radius: 28px;
+        border: 1px solid rgba(184, 134, 11, 0.25);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.02)
+        );
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+        padding: 28px;
+      }
+
+      .hero-panel h3,
+      .consult-card h3,
+      .form-card h3,
+      .info-card h3,
+      .faq-card h3,
+      .experience-card h3,
+      .section-head h2,
+      .cta-copy h2,
+      .footer-grid h4 {
+        font-family: "Playfair Display", serif;
+      }
+
+      .hero-panel h3 {
+        font-size: 1.7rem;
+        margin-bottom: 14px;
+      }
+
+      .hero-panel p {
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+
+      .hero-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .hero-list li {
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        color: #eadfce;
+      }
+
+      .section-shell {
+        position: relative;
+        padding: 110px 0;
+      }
+
+      .section-shell::before {
+        content: "";
+        position: absolute;
+        inset: 30px 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(184, 134, 11, 0.04)
+        );
+        border-block: 1px solid rgba(184, 134, 11, 0.09);
+        pointer-events: none;
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 30px;
+        align-items: end;
+        margin-bottom: 36px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(2rem, 4vw, 4rem);
+        line-height: 1.05;
+      }
+
+      .section-head p {
+        color: var(--muted);
+      }
+
+      .consult-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+
+      .consult-card,
+      .form-card,
+      .info-card,
+      .faq-card,
+      .experience-card,
+      .cta-panel {
+        border-radius: 30px;
+        border: 1px solid rgba(184, 134, 11, 0.16);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.02)
+        );
+        overflow: hidden;
+      }
+
+      .consult-card,
+      .form-card,
+      .info-card,
+      .faq-card,
+      .experience-card,
+      .cta-panel {
+        padding: 28px;
+      }
+
+      .consult-card span,
+      .info-label {
+        display: inline-block;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--gold-soft);
+        margin-bottom: 12px;
+      }
+
+      .consult-card h3 {
+        font-size: 1.45rem;
+        margin-bottom: 12px;
+      }
+
+      .consult-card p {
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+
+      .consult-card ul {
+        display: grid;
+        gap: 10px;
+      }
+
+      .consult-card li {
+        color: #eadfce;
+        padding-left: 18px;
+        position: relative;
+      }
+
+      .consult-card li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 11px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+
+      .booking-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 24px;
+      }
+
+      .form-card h3,
+      .info-card h3 {
+        font-size: 2rem;
+        margin-bottom: 12px;
+      }
+
+      .form-card > p,
+      .info-card > p,
+      .experience-card p,
+      .faq-card p,
+      .cta-copy p {
+        color: var(--muted);
+      }
+
+      .booking-form {
+        display: grid;
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field label {
+        font-size: 0.85rem;
+        color: #eadfce;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(184, 134, 11, 0.18);
+        color: var(--text);
+        border-radius: 16px;
+        padding: 15px 16px;
+        font: inherit;
+        outline: none;
+        transition:
+          border-color var(--ease),
+          background var(--ease);
+      }
+
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        border-color: rgba(184, 134, 11, 0.55);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .field textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      .checkbox-row {
+        display: flex;
+        gap: 12px;
+        align-items: start;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .checkbox-row input {
+        margin-top: 4px;
+        accent-color: var(--gold);
+      }
+
+      .info-stack {
+        display: grid;
+        gap: 18px;
+        margin-top: 22px;
+      }
+
+      .info-block {
+        padding: 18px 20px;
+        border-radius: 20px;
+        background: rgba(184, 134, 11, 0.06);
+        border: 1px solid rgba(184, 134, 11, 0.14);
+      }
+
+      .info-block strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #f1e7d6;
+        font-size: 1rem;
+      }
+
+      .info-block p {
+        color: var(--muted);
+      }
+
+      .experience-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 24px;
+      }
+
+      .experience-card img {
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        object-fit: cover;
+        border-radius: 24px;
+      }
+
+      .experience-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .experience-list li {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(184, 134, 11, 0.14);
+        color: #e6dac8;
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .faq-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+      }
+
+      .cta-panel {
+        padding: 42px;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(184, 134, 11, 0.18),
+            transparent 24%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.05),
+            rgba(255, 255, 255, 0.02)
+          );
+      }
+
+      .cta-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .cta-copy h2 {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        margin-bottom: 14px;
+      }
+
+      .cta-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .cta-list li {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(184, 134, 11, 0.14);
+        color: #e6dac8;
+      }
+
+      .site-footer {
+        padding: 36px 0 50px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr 0.7fr 0.7fr;
+        gap: 22px;
+        padding-top: 28px;
+        border-top: 1px solid rgba(184, 134, 11, 0.14);
+      }
+
+      .footer-grid h4 {
+        font-size: 1.15rem;
+        margin-bottom: 14px;
+      }
+
+      .footer-grid p,
+      .footer-grid li,
+      .footer-grid a {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .footer-links {
+        display: grid;
+        gap: 10px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .success-message {
+        display: none;
+        margin-top: 18px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(184, 134, 11, 0.1);
+        border: 1px solid rgba(184, 134, 11, 0.2);
+        color: #eadfce;
+      }
+
+      @media (max-width: 1180px) {
+        .hero-grid,
+        .section-head,
+        .consult-grid,
+        .booking-grid,
+        .experience-grid,
+        .faq-grid,
+        .cta-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-wrap {
+          grid-template-columns: 1fr;
+          padding: 18px 0;
+          justify-items: start;
+        }
+
+        .nav-links {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 768px) {
+        :root {
+          --container: min(100% - 28px, 1380px);
+        }
+
+        .hero {
+          padding-top: 180px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .section-shell {
+          padding: 90px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="nav-wrap">
+        <a href="index.html" class="brand">
+          <strong>AURELIA</strong>
+          <span>Fine Jewelry</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="high-jewelry-gallery.html">Collections</a>
+          <a href="index.html#craft">Craftsmanship</a>
+          <a href="index.html#journal">Journal</a>
+          <a href="contact-appointment.html">Atelier Visit</a>
+        </nav>
+
+        <div class="nav-meta">
+          <span>Private Appointment</span>
+        </div>
+
+        <a href="#booking" class="btn">Book Now</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">Private Appointment</span>
+            <h1>
+              Luxury Guidance, Personal Attention, and a Piece Chosen with
+              Confidence.
+            </h1>
+            <p>
+              Book a private Aurelia consultation for bridal selection, bespoke
+              commissions, heirloom redesign, or collector viewings. Every
+              appointment is designed to feel calm, informed, and deeply
+              personal.
+            </p>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap">
+              <a href="#booking" class="btn">Schedule Your Consultation</a>
+              <a href="high-jewelry-gallery.html" class="btn-outline"
+                >Explore the Collection First</a
+              >
+            </div>
+          </div>
+
+          <article class="hero-panel reveal">
+            <h3>What your appointment can include</h3>
+            <p>
+              Each consultation is tailored to the type of jewelry journey you
+              are beginning, whether you are choosing, commissioning,
+              redesigning, or simply refining your direction.
+            </p>
+            <ul class="hero-list">
+              <li>Private bridal guidance with ring and setting comparisons</li>
+              <li>Bespoke commission discussion and design direction</li>
+              <li>
+                Heirloom redesign review with sentiment and wearability in mind
+              </li>
+              <li>Collector-level styling and ceremonial jewelry selection</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Consultation Types</span>
+              <h2>Choose the appointment that matches your jewelry journey.</h2>
+            </div>
+            <p>
+              A luxury booking page should do more than collect contact details.
+              It should help the visitor understand the kind of experience they
+              are entering and which appointment suits them best.
+            </p>
+          </div>
+
+          <div class="consult-grid reveal">
+            <article class="consult-card">
+              <span>Bridal</span>
+              <h3>Engagement & Wedding Consultation</h3>
+              <p>
+                Compare silhouettes, stone shapes, setting styles, and band
+                proportions in a more guided and elegant way.
+              </p>
+              <ul>
+                <li>Diamond shape guidance</li>
+                <li>Metal and setting direction</li>
+                <li>Daily wear and comfort advice</li>
+              </ul>
+            </article>
+
+            <article class="consult-card">
+              <span>Bespoke</span>
+              <h3>Custom Jewelry Commission</h3>
+              <p>
+                Begin a one-to-one process for creating a personal piece shaped
+                around story, occasion, and design intent.
+              </p>
+              <ul>
+                <li>Concept and design direction</li>
+                <li>Stone sourcing conversation</li>
+                <li>Shape, scale, and finish planning</li>
+              </ul>
+            </article>
+
+            <article class="consult-card">
+              <span>Heritage</span>
+              <h3>Heirloom Redesign Appointment</h3>
+              <p>
+                Review inherited pieces and explore how memory can be preserved
+                while making the jewelry more wearable and refined.
+              </p>
+              <ul>
+                <li>Legacy piece review</li>
+                <li>Stone reuse possibilities</li>
+                <li>Modern redesign direction</li>
+              </ul>
+            </article>
+
+            <article class="consult-card">
+              <span>Collector</span>
+              <h3>Private Viewing & Styling Session</h3>
+              <p>
+                A guided experience for clients selecting event jewelry, gifting
+                pieces, or building a more layered luxury wardrobe.
+              </p>
+              <ul>
+                <li>Collection preview</li>
+                <li>Styling and layering advice</li>
+                <li>Special occasion selection</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell" id="booking">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Booking Form</span>
+              <h2>Request your private appointment.</h2>
+            </div>
+            <p>
+              This form is styled to feel complete and premium. It also gives
+              you a strong structure if you later connect it to Formspree,
+              Netlify Forms, EmailJS, a backend, or WhatsApp integration.
+            </p>
+          </div>
+
+          <div class="booking-grid reveal">
+            <article class="form-card">
+              <h3>Appointment Request</h3>
+              <p>
+                Share what you are looking for and Aurelia can shape the
+                consultation around the right collection, design path, and level
+                of guidance.
+              </p>
+
+              <form class="booking-form" id="appointmentForm">
+                <div class="form-row">
+                  <div class="field">
+                    <label for="fullName">Full Name</label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      placeholder="Enter your full name"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="email">Email Address</label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      placeholder="Enter your email address"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="phone">Phone Number</label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      placeholder="Enter your phone number"
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="service">Consultation Type</label>
+                    <select id="service" name="service" required>
+                      <option value="">Select a consultation type</option>
+                      <option>Engagement & Wedding Consultation</option>
+                      <option>Custom Jewelry Commission</option>
+                      <option>Heirloom Redesign Appointment</option>
+                      <option>Private Viewing & Styling Session</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="date">Preferred Date</label>
+                    <input type="date" id="date" name="date" />
+                  </div>
+                  <div class="field">
+                    <label for="time">Preferred Time</label>
+                    <select id="time" name="time">
+                      <option value="">Select a preferred time</option>
+                      <option>10:00 AM</option>
+                      <option>12:00 PM</option>
+                      <option>2:00 PM</option>
+                      <option>4:00 PM</option>
+                      <option>6:00 PM</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="location">Preferred Appointment Format</label>
+                  <select id="location" name="location">
+                    <option value="">Choose appointment format</option>
+                    <option>Private Showroom Visit</option>
+                    <option>Virtual Consultation</option>
+                    <option>Phone Consultation</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="details">Tell us about your request</label>
+                  <textarea
+                    id="details"
+                    name="details"
+                    placeholder="Share the type of piece, event, redesign idea, preferred style, or any helpful detail."
+                  ></textarea>
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" required />
+                  <span
+                    >I understand this is an appointment request and that a
+                    member of the Aurelia team will confirm availability.</span
+                  >
+                </label>
+
+                <div style="display: flex; gap: 16px; flex-wrap: wrap">
+                  <button
+                    type="submit"
+                    class="btn"
+                    style="border: none; cursor: pointer"
+                  >
+                    Submit Appointment Request
+                  </button>
+                  <a
+                    href="mailto:hello@aureliafinejewelry.com"
+                    class="btn-outline"
+                    >Email Instead</a
+                  >
+                </div>
+
+                <div class="success-message" id="successMessage">
+                  Thank you. Your consultation request has been noted. This demo
+                  form is front-end only for now, so connect it to your
+                  preferred form handler or email service to receive real
+                  submissions.
+                </div>
+              </form>
+            </article>
+
+            <article class="info-card">
+              <h3>Appointment Details</h3>
+              <p>
+                A strong booking page should reassure the client before they
+                even submit the form. Use this area to answer quiet questions
+                and make the experience feel elevated.
+              </p>
+
+              <div class="info-stack">
+                <div class="info-block">
+                  <span class="info-label">Showroom Experience</span>
+                  <strong>Private and by appointment</strong>
+                  <p>
+                    Aurelia consultations are intentionally calm, guided, and
+                    discreet, with time to compare options without pressure.
+                  </p>
+                </div>
+
+                <div class="info-block">
+                  <span class="info-label">Best For</span>
+                  <strong>Bridal, bespoke, redesign, and gifting</strong>
+                  <p>
+                    Whether you are making a major purchase or exploring a
+                    design idea, the consultation is shaped around clarity and
+                    confidence.
+                  </p>
+                </div>
+
+                <div class="info-block">
+                  <span class="info-label">Response Window</span>
+                  <strong>Within 24–48 business hours</strong>
+                  <p>
+                    A member of the Aurelia team can follow up to confirm
+                    details, suggest the right format, and prepare for your
+                    request.
+                  </p>
+                </div>
+
+                <div class="info-block">
+                  <span class="info-label">Contact Channels</span>
+                  <strong>Email, phone, or private follow-up</strong>
+                  <p>
+                    hello@aureliafinejewelry.com<br />
+                    +00 000 000 0000
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">The Experience</span>
+              <h2>What a private Aurelia appointment feels like.</h2>
+            </div>
+            <p>
+              Luxury lives in atmosphere as much as object. This section helps
+              the page feel full while selling the actual emotional value of the
+              consultation experience.
+            </p>
+          </div>
+
+          <div class="experience-grid reveal">
+            <article class="experience-card">
+              <img
+                src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=80"
+                alt="Luxury jewelry consultation experience"
+              />
+            </article>
+
+            <article class="experience-card">
+              <h3>A more personal way to choose or create jewelry.</h3>
+              <p>
+                Aurelia appointments are designed to slow the process down in
+                the right way. Instead of browsing without context, clients
+                receive guided comparisons, design perspective, and thoughtful
+                answers around beauty, wearability, symbolism, and long-term
+                satisfaction.
+              </p>
+              <p style="margin-top: 14px">
+                This makes the consultation valuable even before a final
+                purchase is made. It becomes a moment of refinement rather than
+                pressure.
+              </p>
+
+              <ul class="experience-list">
+                <li>
+                  Stone, silhouette, and setting comparisons with expert
+                  guidance
+                </li>
+                <li>
+                  Styling perspective for bridal, ceremony, gifting, and
+                  collector dressing
+                </li>
+                <li>
+                  Calm discussion around budget direction, design path, and
+                  long-term wear
+                </li>
+                <li>
+                  Refined support for clients who want confidence before making
+                  a major jewelry decision
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Frequently Asked</span>
+              <h2>Questions clients often ask before booking.</h2>
+            </div>
+            <p>
+              These answers make the page feel complete and help remove friction
+              before the user reaches out.
+            </p>
+          </div>
+
+          <div class="faq-grid reveal">
+            <article class="faq-card">
+              <h3>Do I need to know exactly what I want before booking?</h3>
+              <p>
+                No. Many clients book because they want guidance, not because
+                they already have a final decision in mind.
+              </p>
+            </article>
+
+            <article class="faq-card">
+              <h3>Can I book for a redesign of inherited jewelry?</h3>
+              <p>
+                Yes. Heirloom redesign consultations are ideal for reviewing
+                sentimental pieces and exploring more wearable modern
+                directions.
+              </p>
+            </article>
+
+            <article class="faq-card">
+              <h3>Is a virtual consultation possible?</h3>
+              <p>
+                Yes. For clients who are not visiting in person, Aurelia can
+                begin with a virtual or phone-based consultation.
+              </p>
+            </article>
+
+            <article class="faq-card">
+              <h3>Can I request a bespoke commission through this page?</h3>
+              <p>
+                Yes. Choose the custom jewelry commission option and describe
+                the kind of piece, event, or inspiration you have in mind.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <article class="cta-panel reveal">
+            <div class="cta-grid">
+              <div class="cta-copy">
+                <span class="eyebrow">Next Step</span>
+                <h2>Move from interest to an informed private conversation.</h2>
+                <p>
+                  Whether you are choosing a ring, redesigning a family piece,
+                  or commissioning something deeply personal, Aurelia offers a
+                  consultation experience built around clarity, beauty, and
+                  trust.
+                </p>
+                <div
+                  style="
+                    display: flex;
+                    gap: 16px;
+                    flex-wrap: wrap;
+                    margin-top: 24px;
+                  "
+                >
+                  <a href="#booking" class="btn">Request an Appointment</a>
+                  <a href="high-jewelry-gallery.html" class="btn-outline"
+                    >Explore the Gallery</a
+                  >
+                </div>
+              </div>
+
+              <ul class="cta-list">
+                <li>Private bridal and engagement guidance</li>
+                <li>Bespoke commission and design consultation</li>
+                <li>Heirloom redesign review and direction</li>
+                <li>Collector viewing and luxury styling support</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>Aurelia Fine Jewelry</h4>
+          <p>
+            A luxury jewelry house dedicated to heirloom-minded design, rare
+            brilliance, and bespoke experiences rooted in craftsmanship and
+            elegance.
+          </p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul class="footer-links">
+            <li>Private showroom by appointment</li>
+            <li>Paris • London • Lagos</li>
+            <li>Concierge hours: Mon – Sat</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="high-jewelry-gallery.html">Collections</a></li>
+            <li><a href="index.html#craft">Craftsmanship</a></li>
+            <li><a href="index.html#journal">Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="mailto:hello@aureliafinejewelry.com"
+                >hello@aureliafinejewelry.com</a
+              >
+            </li>
+            <li><a href="tel:+00000000000">+00 000 000 0000</a></li>
+            <li><a href="#">Instagram / Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById("siteHeader");
+      const revealItems = document.querySelectorAll(".reveal");
+      const appointmentForm = document.getElementById("appointmentForm");
+      const successMessage = document.getElementById("successMessage");
+
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 24);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.14 },
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+
+      appointmentForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        successMessage.style.display = "block";
+        appointmentForm.reset();
+      });
+    </script>
+  </body>
+</html>

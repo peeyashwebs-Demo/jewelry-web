@@ -1,0 +1,1887 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Aurelia Fine Jewelry | High Jewelry, Bespoke Craft, Rare Brilliance
+    </title>
+    <meta
+      name="description"
+      content="Aurelia Fine Jewelry creates heirloom-quality fine jewelry with modern elegance, antique-gold detailing, and bespoke craftsmanship."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #050505;
+        --bg-soft: #0b0b0b;
+        --panel: rgba(255, 255, 255, 0.04);
+        --panel-strong: rgba(255, 255, 255, 0.08);
+        --text: #f6f1e8;
+        --muted: #b9ae9a;
+        --line: rgba(184, 134, 11, 0.22);
+        --gold: #b8860b;
+        --gold-soft: #d1a437;
+        --gold-fade: rgba(184, 134, 11, 0.14);
+        --white: #ffffff;
+        --shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+        --radius-lg: 32px;
+        --radius-md: 22px;
+        --radius-sm: 16px;
+        --container: min(1380px, calc(100% - 48px));
+        --nav-h: 88px;
+        --ease: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(184, 134, 11, 0.13),
+            transparent 26%
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(184, 134, 11, 0.08),
+            transparent 22%
+          ),
+          linear-gradient(180deg, #050505 0%, #070707 45%, #050505 100%);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "AURELIA";
+        position: fixed;
+        inset: auto -20px 30px auto;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(4rem, 11vw, 10rem);
+        letter-spacing: 0.24em;
+        color: rgba(255, 255, 255, 0.02);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      img,
+      video {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      .container {
+        width: var(--container);
+        margin-inline: auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.78rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+        margin-bottom: 20px;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 42px;
+        height: 1px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 30px;
+        align-items: end;
+        margin-bottom: 36px;
+      }
+
+      .section-head h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 4rem);
+        line-height: 1.05;
+        font-weight: 600;
+      }
+
+      .section-head p {
+        color: var(--muted);
+        max-width: 560px;
+      }
+
+      .section-shell {
+        position: relative;
+        padding: 110px 0;
+      }
+
+      .section-shell::before {
+        content: "";
+        position: absolute;
+        inset: 30px 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(184, 134, 11, 0.04)
+        );
+        border-block: 1px solid rgba(184, 134, 11, 0.09);
+        pointer-events: none;
+      }
+
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 50;
+        transition:
+          background var(--ease),
+          backdrop-filter var(--ease),
+          border-color var(--ease),
+          transform var(--ease);
+      }
+
+      .site-header.scrolled {
+        background: rgba(5, 5, 5, 0.78);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(184, 134, 11, 0.14);
+      }
+
+      .nav-wrap {
+        width: var(--container);
+        min-height: var(--nav-h);
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: auto 1fr auto auto;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand strong {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        letter-spacing: 0.14em;
+        font-weight: 700;
+      }
+
+      .brand span {
+        font-size: 0.72rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        font-size: 0.92rem;
+        color: #eadfce;
+        position: relative;
+        padding-bottom: 6px;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform var(--ease);
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .nav-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .btn,
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border-radius: 999px;
+        padding: 15px 26px;
+        min-height: 54px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        transition:
+          transform var(--ease),
+          box-shadow var(--ease),
+          background var(--ease),
+          border-color var(--ease);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn {
+        color: #120e06;
+        background: linear-gradient(
+          135deg,
+          #f4d277 0%,
+          #b8860b 55%,
+          #8f6706 100%
+        );
+        box-shadow: 0 14px 40px rgba(184, 134, 11, 0.26);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 44px rgba(184, 134, 11, 0.34);
+      }
+
+      .btn-outline {
+        border: 1px solid rgba(184, 134, 11, 0.45);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .btn-outline:hover {
+        transform: translateY(-3px);
+        border-color: rgba(184, 134, 11, 0.8);
+        background: rgba(184, 134, 11, 0.08);
+      }
+
+      .magnetic {
+        will-change: transform;
+      }
+
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        padding: 160px 0 60px;
+        overflow: clip;
+      }
+
+      .hero-video,
+      .hero-overlay,
+      .hero-noise {
+        position: absolute;
+        inset: 0;
+      }
+
+      .hero-video video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.9) brightness(0.45);
+      }
+
+      .hero-overlay {
+        background:
+          linear-gradient(180deg, rgba(5, 5, 5, 0.36), rgba(5, 5, 5, 0.82)),
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(184, 134, 11, 0.18),
+            transparent 28%
+          ),
+          linear-gradient(
+            90deg,
+            rgba(5, 5, 5, 0.92) 10%,
+            rgba(5, 5, 5, 0.35) 50%,
+            rgba(5, 5, 5, 0.75) 100%
+          );
+      }
+
+      .hero-noise {
+        opacity: 0.08;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 140px 140px;
+        mix-blend-mode: soft-light;
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 42px;
+        align-items: end;
+      }
+
+      .hero-copy h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3.1rem, 7vw, 7rem);
+        line-height: 0.95;
+        font-weight: 700;
+        max-width: 8ch;
+        margin-bottom: 24px;
+      }
+
+      .hero-copy p {
+        max-width: 680px;
+        color: #ddd2c0;
+        font-size: 1.05rem;
+        margin-bottom: 30px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 36px;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .stat-card {
+        padding: 22px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        min-height: 132px;
+      }
+
+      .stat-card strong {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        color: var(--gold-soft);
+        margin-bottom: 10px;
+      }
+
+      .stat-card span {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .hero-aside {
+        display: grid;
+        gap: 18px;
+      }
+
+      .floating-panel,
+      .floating-note {
+        border-radius: 28px;
+        border: 1px solid rgba(184, 134, 11, 0.25);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.02)
+        );
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(20px);
+      }
+
+      .floating-panel {
+        padding: 28px;
+      }
+
+      .floating-panel h3,
+      .floating-note h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.55rem;
+        margin-bottom: 12px;
+      }
+
+      .floating-panel p,
+      .floating-note p {
+        color: var(--muted);
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .mini-card {
+        padding: 16px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .mini-card span {
+        display: block;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--gold-soft);
+        margin-bottom: 6px;
+      }
+
+      .mini-card strong {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .floating-note {
+        padding: 24px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .note-badge {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-family: "Playfair Display", serif;
+        background: radial-gradient(circle at 30% 30%, #f7d887, #8d6507);
+        color: #1a1205;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .marquee {
+        padding: 20px 0 0;
+        position: relative;
+        z-index: 2;
+      }
+
+      .marquee-track {
+        display: flex;
+        gap: 44px;
+        white-space: nowrap;
+        overflow: hidden;
+        border-top: 1px solid rgba(184, 134, 11, 0.15);
+        border-bottom: 1px solid rgba(184, 134, 11, 0.15);
+        padding: 18px 0;
+        color: #d8c5a0;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        font-size: 0.76rem;
+      }
+
+      .marquee-track span {
+        animation: ticker 18s linear infinite;
+      }
+
+      @keyframes ticker {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-100%);
+        }
+      }
+
+      .heritage-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr 0.54fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .image-card,
+      .text-card,
+      .accent-card,
+      .feature-card,
+      .carousel-card,
+      .testimonial-card,
+      .journal-card,
+      .cta-panel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 30px;
+        border: 1px solid rgba(184, 134, 11, 0.16);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.02)
+        );
+      }
+
+      .image-card img,
+      .accent-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .text-card {
+        padding: 34px;
+      }
+
+      .text-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        margin-bottom: 16px;
+      }
+
+      .text-card p {
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .heritage-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-top: 22px;
+      }
+
+      .heritage-details article {
+        padding: 16px 18px;
+        border-radius: 20px;
+        background: rgba(184, 134, 11, 0.06);
+        border: 1px solid rgba(184, 134, 11, 0.14);
+      }
+
+      .heritage-details h4 {
+        color: var(--gold-soft);
+        margin-bottom: 8px;
+        font-size: 0.92rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .heritage-details p {
+        margin: 0;
+        font-size: 0.94rem;
+      }
+
+      .collections-wrap {
+        display: grid;
+        grid-template-columns: 0.76fr 1.24fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      .collections-sidebar {
+        padding: 28px;
+        border-radius: 28px;
+        border: 1px solid rgba(184, 134, 11, 0.18);
+        background: rgba(255, 255, 255, 0.03);
+        position: sticky;
+        top: 110px;
+      }
+
+      .collections-sidebar p {
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .collection-badges {
+        display: grid;
+        gap: 12px;
+      }
+
+      .collection-badges button {
+        width: 100%;
+        text-align: left;
+        border: 1px solid rgba(184, 134, 11, 0.18);
+        background: transparent;
+        color: var(--text);
+        padding: 16px 18px;
+        border-radius: 18px;
+        cursor: pointer;
+        transition:
+          background var(--ease),
+          border-color var(--ease),
+          transform var(--ease);
+      }
+
+      .collection-badges button.active,
+      .collection-badges button:hover {
+        background: rgba(184, 134, 11, 0.08);
+        border-color: rgba(184, 134, 11, 0.5);
+        transform: translateX(4px);
+      }
+
+      .collection-stage {
+        overflow: hidden;
+        padding: 8px 0 8px 8px;
+      }
+
+      .carousel-shell {
+        overflow: hidden;
+        cursor: grab;
+      }
+
+      .carousel-shell.grabbing {
+        cursor: grabbing;
+      }
+
+      .carousel-track {
+        display: flex;
+        gap: 22px;
+        will-change: transform;
+        user-select: none;
+      }
+
+      .carousel-card {
+        min-width: clamp(280px, 34vw, 420px);
+        padding: 18px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.02)
+        );
+      }
+
+      .carousel-image {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        height: 430px;
+        margin-bottom: 20px;
+      }
+
+      .carousel-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .carousel-tag {
+        position: absolute;
+        left: 16px;
+        top: 16px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #130d04;
+        background: linear-gradient(135deg, #efd179, #b8860b);
+      }
+
+      .carousel-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        margin-bottom: 10px;
+      }
+
+      .carousel-card p {
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .carousel-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        color: #e8ddca;
+      }
+
+      .craftsmanship {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .parallax-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(5, 5, 5, 0.5), rgba(5, 5, 5, 0.88)),
+          url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1600&q=80")
+            center/cover no-repeat;
+        transform: translateY(0px);
+        will-change: transform;
+      }
+
+      .craft-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .craft-copy,
+      .craft-metrics {
+        background: rgba(5, 5, 5, 0.55);
+        border: 1px solid rgba(184, 134, 11, 0.16);
+        border-radius: 30px;
+        backdrop-filter: blur(10px);
+      }
+
+      .craft-copy {
+        padding: 36px;
+      }
+
+      .craft-copy h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3.7rem);
+        margin-bottom: 18px;
+      }
+
+      .craft-copy p {
+        color: #d0c4b2;
+        margin-bottom: 16px;
+      }
+
+      .craft-metrics {
+        padding: 30px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .feature-card {
+        padding: 24px;
+        min-height: 170px;
+      }
+
+      .feature-card span {
+        display: inline-block;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.24em;
+        color: var(--gold-soft);
+        margin-bottom: 14px;
+      }
+
+      .feature-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.45rem;
+        margin-bottom: 12px;
+      }
+
+      .feature-card p {
+        color: var(--muted);
+      }
+
+      .signature-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+
+      .signature-card {
+        padding: 24px;
+        border-radius: 24px;
+        border: 1px solid rgba(184, 134, 11, 0.16);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .signature-card strong {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+      }
+
+      .signature-card p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr 0.75fr;
+        gap: 22px;
+      }
+
+      .testimonial-card {
+        padding: 28px;
+      }
+
+      .testimonial-card .quote-mark {
+        font-family: "Playfair Display", serif;
+        font-size: 4rem;
+        line-height: 1;
+        color: rgba(184, 134, 11, 0.45);
+      }
+
+      .testimonial-card p {
+        color: var(--muted);
+        margin: 12px 0 18px;
+      }
+
+      .testimonial-card strong {
+        display: block;
+        font-size: 1rem;
+      }
+
+      .testimonial-card span {
+        color: var(--gold-soft);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+      }
+
+      .journal-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+      }
+
+      .journal-card {
+        overflow: hidden;
+      }
+
+      .journal-card img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+      }
+
+      .journal-content {
+        padding: 24px;
+      }
+
+      .journal-content h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+      }
+
+      .journal-content p {
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+
+      .journal-link {
+        color: var(--gold-soft);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+      }
+
+      .cta-panel {
+        padding: 42px;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(184, 134, 11, 0.18),
+            transparent 26%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.05),
+            rgba(255, 255, 255, 0.02)
+          );
+      }
+
+      .cta-grid {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 30px;
+        align-items: center;
+      }
+
+      .cta-copy h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        margin-bottom: 16px;
+      }
+
+      .cta-copy p {
+        color: var(--muted);
+        max-width: 650px;
+      }
+
+      .cta-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .cta-list li {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(184, 134, 11, 0.14);
+        color: #e6dac8;
+      }
+
+      .site-footer {
+        padding: 36px 0 50px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr 0.7fr 0.7fr;
+        gap: 22px;
+        padding-top: 28px;
+        border-top: 1px solid rgba(184, 134, 11, 0.14);
+      }
+
+      .footer-grid h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        margin-bottom: 14px;
+      }
+
+      .footer-grid p,
+      .footer-grid li,
+      .footer-grid a {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .footer-links {
+        display: grid;
+        gap: 10px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1180px) {
+        .hero-grid,
+        .heritage-grid,
+        .collections-wrap,
+        .craft-grid,
+        .testimonials-grid,
+        .cta-grid,
+        .footer-grid,
+        .section-head {
+          grid-template-columns: 1fr;
+        }
+
+        .signature-grid,
+        .journal-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hero-stats,
+        .craft-metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .collections-sidebar {
+          position: static;
+        }
+
+        .nav-wrap {
+          grid-template-columns: 1fr;
+          padding: 18px 0;
+          justify-items: start;
+        }
+
+        .nav-links {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 768px) {
+        :root {
+          --container: min(100% - 28px, 1380px);
+        }
+
+        .hero {
+          padding-top: 180px;
+        }
+
+        .hero-copy h1 {
+          max-width: 100%;
+        }
+
+        .hero-stats,
+        .mini-grid,
+        .heritage-details,
+        .craft-metrics,
+        .signature-grid,
+        .journal-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .carousel-card {
+          min-width: 84vw;
+        }
+
+        .floating-note {
+          grid-template-columns: 1fr;
+        }
+
+        .section-shell {
+          padding: 90px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="nav-wrap">
+        <a href="#" class="brand">
+          <strong>AURELIA</strong>
+          <span>Fine Jewelry</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#heritage">Heritage</a>
+          <a href="#collections">Collections</a>
+          <a href="#craft">Craftsmanship</a>
+          <a href="#signatures">Signatures</a>
+          <a href="#journal">Journal</a>
+          <a href="#contact">Atelier Visit</a>
+        </nav>
+
+        <div class="nav-meta">
+          <span>Paris • London • Lagos</span>
+        </div>
+
+        <a href="#contact" class="btn magnetic">Book Private Viewing</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-video">
+          <video
+            src="https://cdn.coverr.co/videos/coverr-jewelry-close-up-1562252437353?download=1080p"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-noise"></div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">Rare brilliance · modern heirlooms</span>
+            <h1>Jewelry Designed to Be Remembered.</h1>
+            <p>
+              Aurelia Fine Jewelry creates sculpted gold, luminous diamonds, and
+              poetic gemstone pieces for collectors who want more than ornament.
+              Every collection is layered with narrative, precision, and a
+              tactile sense of luxury—crafted to live on the body today and in
+              the family tomorrow.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#collections" class="btn magnetic"
+                >Explore Signature Collections</a
+              >
+              <a href="#craft" class="btn-outline magnetic"
+                >Discover the Atelier</a
+              >
+            </div>
+
+            <div class="hero-stats">
+              <article class="stat-card">
+                <strong>28+</strong>
+                <span
+                  >Years of meticulous fine-jewelry craftsmanship across bridal,
+                  couture, and bespoke commissions.</span
+                >
+              </article>
+              <article class="stat-card">
+                <strong>1:1</strong>
+                <span
+                  >Private design consultations shaped around stone sourcing,
+                  sketch refinement, and finishing choices.</span
+                >
+              </article>
+              <article class="stat-card">
+                <strong>100%</strong>
+                <span
+                  >Hand-finished inspection protocol before every heirloom
+                  leaves the Aurelia atelier.</span
+                >
+              </article>
+            </div>
+          </div>
+
+          <div class="hero-aside reveal">
+            <article class="floating-panel">
+              <h3>The Collector’s Edit</h3>
+              <p>
+                A concentrated selection of Aurelia’s most desired silhouettes:
+                architectural diamond collars, sculpted engagement rings, and
+                gemstone statements with couture-level finishing.
+              </p>
+
+              <div class="mini-grid">
+                <div class="mini-card">
+                  <span>High Jewelry</span>
+                  <strong
+                    >One-of-a-kind capsule drops with rare stones and limited
+                    releases.</strong
+                  >
+                </div>
+                <div class="mini-card">
+                  <span>Bespoke</span>
+                  <strong
+                    >Custom commissions guided from first sketch to final
+                    ceremonial reveal.</strong
+                  >
+                </div>
+                <div class="mini-card">
+                  <span>Bridal</span>
+                  <strong
+                    >Signature engagement and wedding pieces with modern
+                    proportion.</strong
+                  >
+                </div>
+                <div class="mini-card">
+                  <span>Restoration</span>
+                  <strong
+                    >Family heirloom redesigns that preserve memory while
+                    elevating form.</strong
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="floating-note">
+              <div class="note-badge">AF</div>
+              <div>
+                <h3>Private Appointment Standard</h3>
+                <p>
+                  From champagne fittings to gemstone education and discreet
+                  sourcing, our showroom experience is built for quiet
+                  confidence, expert guidance, and highly personal luxury.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="marquee">
+        <div class="marquee-track">
+          <span
+            >Fine Jewelry Atelier • Bespoke Commissions • Bridal Icons • Rare
+            Gemstones • Sculpted Gold • Private Consultations • Couture
+            Finishing •
+          </span>
+          <span
+            >Fine Jewelry Atelier • Bespoke Commissions • Bridal Icons • Rare
+            Gemstones • Sculpted Gold • Private Consultations • Couture
+            Finishing •
+          </span>
+        </div>
+      </section>
+
+      <section class="section-shell" id="heritage">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">House Heritage</span>
+              <h2>An Atelier Built on Precision, Story, and Quiet Glamour.</h2>
+            </div>
+            <p>
+              Aurelia’s visual language balances old-world romance with sharp
+              contemporary restraint. The result is a house style that feels
+              ceremonial yet wearable, intimate yet unmistakably elevated.
+            </p>
+          </div>
+
+          <div class="heritage-grid reveal">
+            <article class="image-card">
+              <img
+                src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=80"
+                alt="Luxury jewelry portrait"
+              />
+            </article>
+
+            <article class="text-card">
+              <h3>Where timeless jewelry language meets modern silhouette.</h3>
+              <p>
+                Our house began with an obsession: that jewelry should carry
+                emotional architecture as much as visual brilliance. Each
+                Aurelia piece is shaped to hold memory, movement, and light in
+                equal measure.
+              </p>
+              <p>
+                We combine antique-gold warmth, restrained stone composition,
+                and couture-level finishing to create work that feels intimate
+                up close and unforgettable from across the room.
+              </p>
+              <p>
+                The atelier works across engagement, ceremonial gifting,
+                collector commissions, and custom redesigns—always with a design
+                process that feels considered rather than rushed.
+              </p>
+
+              <div class="heritage-details">
+                <article>
+                  <h4>Design Ethos</h4>
+                  <p>
+                    Balanced proportion, tactile luxury, and visual clarity that
+                    avoids excess while embracing richness.
+                  </p>
+                </article>
+                <article>
+                  <h4>Stone Sourcing</h4>
+                  <p>
+                    Carefully curated diamonds and colored gemstones selected
+                    for harmony, character, and light return.
+                  </p>
+                </article>
+                <article>
+                  <h4>Finishing Standard</h4>
+                  <p>
+                    Micro-polish attention, secure setting discipline, and
+                    skin-conscious comfort in every final form.
+                  </p>
+                </article>
+                <article>
+                  <h4>Collector Service</h4>
+                  <p>
+                    Private guidance for first-time buyers, bridal clients, and
+                    long-term jewelry collectors alike.
+                  </p>
+                </article>
+              </div>
+            </article>
+
+            <article class="accent-card">
+              <img
+                src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=80"
+                alt="Ring close-up"
+              />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell" id="collections">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Collection Carousel</span>
+              <h2>Signature Worlds, Each With Its Own Mood of Brilliance.</h2>
+            </div>
+            <p>
+              Drag through the Aurelia collection edit to explore pieces
+              designed for ceremony, daily elegance, statement evenings, and
+              bespoke storytelling.
+            </p>
+          </div>
+
+          <div class="collections-wrap reveal">
+            <aside class="collections-sidebar">
+              <h3
+                style="
+                  font-family: &quot;Playfair Display&quot;, serif;
+                  font-size: 1.8rem;
+                  margin-bottom: 14px;
+                "
+              >
+                Curated Collection Notes
+              </h3>
+              <p>
+                Every collection is designed with a distinct emotional
+                register—from soft bridal luminosity to architectural evening
+                drama.
+              </p>
+
+              <div class="collection-badges" id="collectionFilters">
+                <button class="active" data-target="all">
+                  All Collections
+                </button>
+                <button data-target="bridal">Bridal Icons</button>
+                <button data-target="couture">Couture Gold</button>
+                <button data-target="gemstone">Gemstone Stories</button>
+                <button data-target="bespoke">Bespoke Highlights</button>
+              </div>
+            </aside>
+
+            <div class="collection-stage">
+              <div class="carousel-shell" id="carouselShell">
+                <div class="carousel-track" id="carouselTrack">
+                  <article class="carousel-card" data-category="bridal">
+                    <div class="carousel-image">
+                      <img
+                        src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80"
+                        alt="Diamond bridal ring"
+                      />
+                      <span class="carousel-tag">Bridal</span>
+                    </div>
+                    <h3>Solstice Promise Ring</h3>
+                    <p>
+                      A luminous diamond-centered silhouette with graceful
+                      antique-gold shoulders, built for intimate proposals and
+                      enduring daily wear.
+                    </p>
+                    <div class="carousel-meta">
+                      <span>Round brilliant • 18k gold</span>
+                      <strong>From $6,800</strong>
+                    </div>
+                  </article>
+
+                  <article class="carousel-card" data-category="couture">
+                    <div class="carousel-image">
+                      <img
+                        src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=80"
+                        alt="Luxury necklace"
+                      />
+                      <span class="carousel-tag">Couture Gold</span>
+                    </div>
+                    <h3>Velour Collar Necklace</h3>
+                    <p>
+                      Sculpted links, confident volume, and a velvet-soft gold
+                      finish designed to sit like couture on the collarbone.
+                    </p>
+                    <div class="carousel-meta">
+                      <span>Statement wear • handcrafted texture</span>
+                      <strong>From $9,250</strong>
+                    </div>
+                  </article>
+
+                  <article class="carousel-card" data-category="gemstone">
+                    <div class="carousel-image">
+                      <img
+                        src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=80"
+                        alt="Gemstone earrings"
+                      />
+                      <span class="carousel-tag">Gemstones</span>
+                    </div>
+                    <h3>Aster Drop Earrings</h3>
+                    <p>
+                      Rich gemstone tones framed in delicate micro-set
+                      brilliance for evenings that call for movement, color, and
+                      confidence.
+                    </p>
+                    <div class="carousel-meta">
+                      <span>Sapphire, emerald, ruby options</span>
+                      <strong>From $5,100</strong>
+                    </div>
+                  </article>
+
+                  <article class="carousel-card" data-category="bespoke">
+                    <div class="carousel-image">
+                      <img
+                        src="https://images.unsplash.com/photo-1543295204-8e6d7c3f0c35?auto=format&fit=crop&w=1200&q=80"
+                        alt="Bespoke jewelry sketch and ring"
+                      />
+                      <span class="carousel-tag">Bespoke</span>
+                    </div>
+                    <h3>Heirloom Reimagined</h3>
+                    <p>
+                      A redesign service for inherited stones and sentimental
+                      jewelry, preserving memory while refining structure,
+                      elegance, and wearability.
+                    </p>
+                    <div class="carousel-meta">
+                      <span>Sketch-led consultation</span>
+                      <strong>By appointment</strong>
+                    </div>
+                  </article>
+
+                  <article class="carousel-card" data-category="bridal">
+                    <div class="carousel-image">
+                      <img
+                        src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca5?auto=format&fit=crop&w=1200&q=80"
+                        alt="Wedding band stack"
+                      />
+                      <span class="carousel-tag">Bridal</span>
+                    </div>
+                    <h3>Noir Vow Stack</h3>
+                    <p>
+                      A layered wedding stack with clean geometry, tactile gold
+                      edges, and refined brilliance for a modern ceremonial
+                      expression.
+                    </p>
+                    <div class="carousel-meta">
+                      <span>Stackable profiles • comfort-fit band</span>
+                      <strong>From $4,300</strong>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell craftsmanship" id="craft">
+        <div class="parallax-bg" id="parallaxBg"></div>
+        <div class="container craft-grid">
+          <div class="craft-copy reveal">
+            <span class="eyebrow">Craftsmanship Standard</span>
+            <h2>Macro-Level Detail. Human-Level Meaning.</h2>
+            <p>
+              Fine jewelry lives or fails in its smallest decisions. At Aurelia,
+              surface tension, stone seat precision, clasp weight, comfort
+              curvature, and polish rhythm are all part of the final emotional
+              effect.
+            </p>
+            <p>
+              We approach each jewel as an object of performance as well as
+              beauty—how it catches evening light, how it sits on skin, how it
+              feels during movement, and how confidently it closes, locks, and
+              lasts.
+            </p>
+            <p>
+              The result is a body of work that feels luxurious not only in
+              appearance, but in tactile certainty.
+            </p>
+          </div>
+
+          <div class="craft-metrics reveal">
+            <article class="feature-card">
+              <span>01</span>
+              <h3>Stone Mapping</h3>
+              <p>
+                We plan rhythm, spacing, and light behavior so diamonds and
+                gemstones feel deliberate rather than merely decorative.
+              </p>
+            </article>
+            <article class="feature-card">
+              <span>02</span>
+              <h3>Metal Sculpture</h3>
+              <p>
+                Every curve is refined for visual balance, finger comfort,
+                neckline placement, and luxury-level tactile smoothness.
+              </p>
+            </article>
+            <article class="feature-card">
+              <span>03</span>
+              <h3>Bench Finishing</h3>
+              <p>
+                Edges, prongs, under-galleries, and interior touchpoints are
+                perfected with wearability and elegance in mind.
+              </p>
+            </article>
+            <article class="feature-card">
+              <span>04</span>
+              <h3>Final Inspection</h3>
+              <p>
+                Every piece undergoes a last-stage review for polish integrity,
+                secure settings, balance, and visual consistency.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell" id="signatures">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">House Signatures</span>
+              <h2>The Details Clients Return For, Again and Again.</h2>
+            </div>
+            <p>
+              Beyond spectacle, Aurelia is known for subtle design intelligence:
+              warm metal tone, strong proportion, elegant restraint, and pieces
+              that reveal more beauty the closer you look.
+            </p>
+          </div>
+
+          <div class="signature-grid reveal">
+            <article class="signature-card">
+              <strong>Antique Gold Glow</strong>
+              <p>
+                Our signature gold finish creates a warm depth that feels
+                richer, softer, and more luminous against the skin.
+              </p>
+            </article>
+            <article class="signature-card">
+              <strong>Architectural Balance</strong>
+              <p>
+                Bold pieces remain refined through careful spacing, negative
+                space, and proportion that flatters rather than overwhelms.
+              </p>
+            </article>
+            <article class="signature-card">
+              <strong>Heirloom Intent</strong>
+              <p>
+                Pieces are designed with emotional continuity in mind—made to be
+                gifted, inherited, and remembered with meaning.
+              </p>
+            </article>
+            <article class="signature-card">
+              <strong>Quiet Luxury Finish</strong>
+              <p>
+                Instead of visual noise, we use texture, silhouette, and
+                precision to create jewelry that signals confidence with ease.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Client Perspective</span>
+              <h2>What the Aurelia Experience Feels Like.</h2>
+            </div>
+            <p>
+              Luxury is not only the final object—it is the calmness of the
+              process, the certainty of guidance, and the trust that every
+              decision has been made with care.
+            </p>
+          </div>
+
+          <div class="testimonials-grid reveal">
+            <article class="testimonial-card">
+              <div class="quote-mark">“</div>
+              <p>
+                The ring felt deeply personal from the first sketch. Nothing
+                felt generic. Aurelia understood elegance, proportion, and
+                emotion in the same conversation.
+              </p>
+              <strong>Isabella M.</strong>
+              <span>Bespoke Bridal Client</span>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="quote-mark">“</div>
+              <p>
+                I expected beautiful jewelry, but what stayed with me was the
+                process. The team explained gemstone options, proportions, and
+                setting choices in a way that felt luxurious and reassuring. By
+                the time the piece was delivered, it felt like it already had
+                history.
+              </p>
+              <strong>Celeste A.</strong>
+              <span>Collector Commission</span>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="quote-mark">“</div>
+              <p>
+                The final necklace looked powerful, but also soft on the skin
+                and incredibly wearable. That balance is rare.
+              </p>
+              <strong>Nadine R.</strong>
+              <span>Private Viewing Guest</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell" id="journal">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Aurelia Journal</span>
+              <h2>Editorial Notes on Stones, Style, and Ceremony.</h2>
+            </div>
+            <p>
+              A content-rich brand should feel alive. Use the journal area to
+              deepen authority, educate clients, and keep the site from ever
+              feeling visually or intellectually empty.
+            </p>
+          </div>
+
+          <div class="journal-grid reveal">
+            <article class="journal-card">
+              <img
+                src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1200&q=80"
+                alt="Jewelry editorial"
+              />
+              <div class="journal-content">
+                <h3>
+                  How to Choose a Diamond Shape That Matches Personal Style
+                </h3>
+                <p>
+                  Explore why silhouette, hand presence, and daily wear habits
+                  matter just as much as carat size when selecting a lasting
+                  engagement ring.
+                </p>
+                <a href="#" class="journal-link">Read Editorial</a>
+              </div>
+            </article>
+
+            <article class="journal-card">
+              <img
+                src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80"
+                alt="Luxury style portrait"
+              />
+              <div class="journal-content">
+                <h3>Layering High Jewelry Without Losing Elegance</h3>
+                <p>
+                  A guide to balancing statement pieces, neckline architecture,
+                  metal harmony, and visual restraint for a polished luxury
+                  look.
+                </p>
+                <a href="#" class="journal-link">View Story</a>
+              </div>
+            </article>
+
+            <article class="journal-card">
+              <img
+                src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=80"
+                alt="Jewelry detail shot"
+              />
+              <div class="journal-content">
+                <h3>
+                  From Heirloom to Modern Treasure: Redesigning Inherited Pieces
+                </h3>
+                <p>
+                  See how family stones and legacy jewelry can be reinterpreted
+                  with sensitivity, stronger wearability, and a refined modern
+                  silhouette.
+                </p>
+                <a href="#" class="journal-link">Discover More</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell" id="contact">
+        <div class="container">
+          <article class="cta-panel reveal">
+            <div class="cta-grid">
+              <div class="cta-copy">
+                <span class="eyebrow">Private Appointment</span>
+                <h2>
+                  Begin with a Conversation, End with a Piece Worth Keeping
+                  Forever.
+                </h2>
+                <p>
+                  Whether you are shopping for an engagement ring, redesigning
+                  an heirloom, or commissioning a high-jewelry statement,
+                  Aurelia offers a private, informed, and deeply elegant path
+                  from concept to completion.
+                </p>
+                <div
+                  class="hero-actions"
+                  style="margin-top: 26px; margin-bottom: 0"
+                >
+                  <a href="#" class="btn magnetic">Schedule a Consultation</a>
+                  <a href="#" class="btn-outline magnetic"
+                    >Request Collection Preview</a
+                  >
+                </div>
+              </div>
+
+              <ul class="cta-list">
+                <li>
+                  Private showroom appointments with collection walk-through and
+                  styling guidance.
+                </li>
+                <li>
+                  Bespoke sketch development with gemstone sourcing support and
+                  design iteration.
+                </li>
+                <li>
+                  Concierge communication for gifting, bridal milestones, and
+                  ceremonial commissions.
+                </li>
+                <li>
+                  Aftercare advice covering cleaning, storage, maintenance, and
+                  long-term heirloom preservation.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>Aurelia Fine Jewelry</h4>
+          <p>
+            A luxury jewelry house dedicated to heirloom-minded design, rare
+            brilliance, and bespoke experiences rooted in craftsmanship and
+            elegance.
+          </p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul class="footer-links">
+            <li>Private showroom by appointment</li>
+            <li>Paris • London • Lagos</li>
+            <li>Concierge hours: Mon – Sat</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#craft">Craftsmanship</a></li>
+            <li><a href="#journal">Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="mailto:hello@aureliafinejewelry.com"
+                >hello@aureliafinejewelry.com</a
+              >
+            </li>
+            <li><a href="tel:+00000000000">+00 000 000 0000</a></li>
+            <li><a href="#">Instagram / Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById("siteHeader");
+      const revealItems = document.querySelectorAll(".reveal");
+      const magneticButtons = document.querySelectorAll(".magnetic");
+      const parallaxBg = document.getElementById("parallaxBg");
+      const carouselShell = document.getElementById("carouselShell");
+      const carouselTrack = document.getElementById("carouselTrack");
+      const filterButtons = document.querySelectorAll(
+        "#collectionFilters button",
+      );
+      const carouselCards = Array.from(
+        document.querySelectorAll(".carousel-card"),
+      );
+
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 24);
+
+        if (parallaxBg) {
+          const offset = window.scrollY * 0.18;
+          parallaxBg.style.transform = `translateY(${offset}px)`;
+        }
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.14 },
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+
+      magneticButtons.forEach((button) => {
+        button.addEventListener("mousemove", (e) => {
+          const rect = button.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          button.style.transform = `translate(${x * 0.12}px, ${y * 0.18}px)`;
+        });
+
+        button.addEventListener("mouseleave", () => {
+          button.style.transform = "translate(0, 0)";
+        });
+      });
+
+      let isDown = false;
+      let startX = 0;
+      let scrollLeft = 0;
+
+      if (carouselShell) {
+        carouselShell.addEventListener("mousedown", (e) => {
+          isDown = true;
+          carouselShell.classList.add("grabbing");
+          startX = e.pageX - carouselShell.offsetLeft;
+          scrollLeft = carouselShell.scrollLeft;
+        });
+
+        carouselShell.addEventListener("mouseleave", () => {
+          isDown = false;
+          carouselShell.classList.remove("grabbing");
+        });
+
+        carouselShell.addEventListener("mouseup", () => {
+          isDown = false;
+          carouselShell.classList.remove("grabbing");
+        });
+
+        carouselShell.addEventListener("mousemove", (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - carouselShell.offsetLeft;
+          const walk = (x - startX) * 1.3;
+          carouselShell.scrollLeft = scrollLeft - walk;
+        });
+
+        carouselShell.addEventListener(
+          "wheel",
+          (e) => {
+            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+              e.preventDefault();
+              carouselShell.scrollLeft += e.deltaY;
+            }
+          },
+          { passive: false },
+        );
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          filterButtons.forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+          const target = button.dataset.target;
+
+          carouselCards.forEach((card) => {
+            const show = target === "all" || card.dataset.category === target;
+            card.style.display = show ? "block" : "none";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
